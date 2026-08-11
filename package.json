@@ -1,7 +1,7 @@
 {
   "name": "unplugin-portless",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Out of the box support for Vite + Portless",
   "author": "Typed SIGTERM",
   "license": "MIT",
@@ -33,7 +33,8 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown -w",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "vite": ">=7"
@@ -45,7 +46,7 @@
   },
   "dependencies": {
     "picocolors": "^1.1.1",
-    "unplugin": "^2.3.11"
+    "unplugin": "^3.3.0"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.3.0",
