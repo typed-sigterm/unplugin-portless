@@ -12,7 +12,7 @@ function inPortless(options?: Options | undefined) {
 }
 
 export const unpluginFactory: UnpluginFactory<Options | undefined> = options => ({
-  name: 'unplugin-portles',
+  name: 'unplugin-portless',
   vite: {
     config() {
       if (!inPortless(options))
