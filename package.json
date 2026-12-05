@@ -34,7 +34,6 @@
     "build": "tsdown",
     "dev": "tsdown -w",
     "lint": "eslint .",
-    "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
