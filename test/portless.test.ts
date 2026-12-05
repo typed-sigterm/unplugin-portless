@@ -199,20 +199,46 @@ describe.each([
   });
 });
 
+describe('preview server', () => {
+  test('allows the Portless and Tailscale hostnames alongside a preview.allowedHosts list', async () => {
+    const port = await runPortless({ tailscale: true });
+    await startPreview({ preview: { allowedHosts: ['other.test'] } });
+    expect(await statusForHost(port, 'myapp.localhost:1355')).toBe(200);
+    expect(await statusForHost(port, 'devbox.example.ts.net:8445')).toBe(200);
+    expect(await statusForHost(port, 'other.test')).toBe(200);
+    expect(await statusForHost(port, 'evil.example')).toBe(403);
+  });
+
+  test('keeps preview.allowedHosts set to true', async () => {
+    const port = await runPortless();
+    const { server } = await startPreview({ preview: { allowedHosts: true } });
+    expect(server.config.preview.allowedHosts).toBe(true);
+    expect(await statusForHost(port, 'any.example')).toBe(200);
+  });
+
+  test('opens the Portless URL when preview.open is set', async () => {
+    await runPortless({ tailscale: true });
+    const opened = await useRecordingBrowser();
+    await startPreview({ preview: { open: '/docs' } });
+    expect(await opened()).toBe('https://myapp.localhost:1355/docs');
+  });
+});
+
 describe('enforceInPortless', () => {
   test('throws outside Portless', async () => {
     const config = viteConfig({ plugins: [portless({ enforceInPortless: true })] }, []);
-    expect(createServer(config)).rejects.toThrow('Please run dev server in Portless');
+    await expect(createServer(config)).rejects.toThrow('Please run dev server in Portless');
   });
 
   test('starts inside Portless', async () => {
-    await runPortless();
-    await startDev({ plugins: [portless({ enforceInPortless: true })] });
+    const port = await runPortless();
+    const { server } = await startDev({ plugins: [portless({ enforceInPortless: true })] });
+    expect(listeningAddress(server).port).toBe(port);
   });
 });
 
 test('rejects a PORTLESS_URL that is not a URL', async () => {
   await runPortless();
   process.env.PORTLESS_URL = 'myapp.localhost';
-  expect(createServer(viteConfig({}, []))).rejects.toThrow('PORTLESS_URL is not a URL');
+  await expect(createServer(viteConfig({}, []))).rejects.toThrow('PORTLESS_URL is not a URL');
 });
