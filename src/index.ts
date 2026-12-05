@@ -32,7 +32,7 @@ type UrlPrinter = Pick<ViteDevServer, 'printUrls' | 'resolvedUrls'>;
 export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) => {
   let urls: PortlessUrls | undefined;
   return {
-    name: 'unplugin-portles',
+    name: 'unplugin-portless',
     vite: {
       config(config) {
         urls = undefined;
