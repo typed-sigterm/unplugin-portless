@@ -154,6 +154,17 @@ describe.each([
     expect(listeningAddress(server)).toMatchObject({ address: '127.0.0.1', port });
   });
 
+  test('fails instead of moving off PORT when PORT is taken', async () => {
+    const port = await runPortless();
+    const blocker = createNetServer();
+    await new Promise<void>(resolve => blocker.listen(port, '127.0.0.1', resolve));
+    try {
+      await expect(start()).rejects.toThrow(String(port));
+    } finally {
+      await new Promise(resolve => blocker.close(resolve));
+    }
+  });
+
   test('keeps a host the user set and lists Vite\'s direct URLs after the Portless URLs', async () => {
     const port = await runPortless({ tailscale: true });
     const { server, lines } = await start({ server: { host: '0.0.0.0' } });
