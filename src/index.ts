@@ -107,15 +107,16 @@ function basePath(base: string | undefined): string {
 function portlessConfig(env: PortlessEnv, localUrl: string, config: UserConfig): UserConfig {
   const hostIsUnset = config.server?.host === undefined;
   const allowedHosts = [env.url, ...env.shares.map(share => share.url)].map(url => url.hostname);
+  const port = env.port === undefined ? {} : { port: env.port, strictPort: true };
   return {
     server: {
-      port: env.port,
+      ...port,
       host: hostIsUnset ? env.host : undefined,
       allowedHosts,
       open: resolveOpen(config.server?.open, localUrl),
     },
     preview: {
-      port: env.port,
+      ...port,
       host: hostIsUnset && config.preview?.host === undefined ? env.host : undefined,
       allowedHosts: Array.isArray(config.preview?.allowedHosts) ? allowedHosts : undefined,
       open: resolveOpen(config.preview?.open ?? config.server?.open, localUrl),
