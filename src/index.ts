@@ -127,7 +127,6 @@ function resolveOpen(open: boolean | string | undefined, localUrl: string): bool
   return open === true ? localUrl : new URL(open, localUrl).href;
 }
 
-// Other plugins read `resolvedUrls` to reach the server, so the Portless URLs replace it only while Vite prints.
 function printPortlessUrls(server: UrlPrinter, urls: PortlessUrls): void {
   const printUrls = server.printUrls.bind(server);
   server.printUrls = () => {
