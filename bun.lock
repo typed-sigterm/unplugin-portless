@@ -5,13 +5,13 @@
     "": {
       "name": "unplugin-starter",
       "dependencies": {
-        "picocolors": "^1.1.1",
         "unplugin": "^3.3.0",
       },
       "devDependencies": {
         "@antfu/eslint-config": "^9.3.0",
         "@tsconfig/node24": "^24.0.4",
         "@typed-sigterm/eslint-config": "^1.7.1",
+        "@types/bun": "^1.4.5",
         "@types/node": "^24.13.3",
         "eslint": "^10.8.1",
         "tsdown": "^0.22.14",
@@ -136,6 +136,8 @@
     "@tsconfig/node24": ["@tsconfig/node24@24.0.4", "", {}, "sha512-2A933l5P5oCbv6qSxHs7ckKwobs8BDAe9SJ/Xr2Hy+nDlwmLE1GhFh/g/vXGRZWgxBg9nX/5piDtHR9Dkw/XuA=="],
 
     "@typed-sigterm/eslint-config": ["@typed-sigterm/eslint-config@1.7.1", "", { "dependencies": { "eslint-plugin-autocorrect": "^0.3.0" }, "peerDependencies": { "@antfu/eslint-config": ">= 4.0.0" } }, "sha512-w2AKrd1lInYPZ5S9ph9LxNRzdWI9ozOjZ2OQbsIv1JVIe5/Nm9aOkD/+4Ylj240QsrA8dJwW//UZ3t5AZ4Ussw=="],
+
+    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
 
     "@types/debug": ["@types/debug@4.1.13", "", { "dependencies": { "@types/ms": "*" } }, "sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw=="],
 
@@ -272,6 +274,8 @@
     "browserslist": ["browserslist@4.28.8", "", { "dependencies": { "baseline-browser-mapping": "^2.11.12", "caniuse-lite": "^1.0.30001809", "electron-to-chromium": "^1.5.402", "node-releases": "^2.0.53", "update-browserslist-db": "^1.3.0" }, "bin": { "browserslist": "cli.js" } }, "sha512-V2NpofLblG64mfOtSgDhOJESZEGogzDMBv/q+W6oc4LXWP/q75eOXoOaaOu1EOadB9U4Bwx/e0yzbvwKH8zalA=="],
 
     "builtin-modules": ["builtin-modules@5.3.0", "", {}, "sha512-hMQUl2bUFG339QygPM97E+mc8OY1IAchORZxm4a/frcYwKzozMzRVDBwHW0NjOqGElLm2O37AVQE8ikxlZHrMQ=="],
+
+    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
     "cac": ["cac@7.0.0", "", {}, "sha512-tixWYgm5ZoOD+3g6UTea91eow5z6AAHaho3g0V9CNSNb45gM8SmflpAc+GRd1InC4AqN/07Unrgp56Y94N9hJQ=="],
 
