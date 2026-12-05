@@ -20,20 +20,22 @@ Install `unplugin-portless` from npm with your preferred package manager, then:
  });
 ```
 
-The plugin will set corresponding config for you, and add the note for humans & agents:
+The plugin will set corresponding config for you, and print the Portless URLs in place of Vite's internal URL:
 
 ```diff
  ❯ bun dev
- $ portless
+ $ portless --tailscale
  -- Using port 4931
  $ vite
    VITE v8.2.1  ready in 536 ms
 
-   ➜  Local:   http://127.0.0.1:4931/
+-  ➜  Local:   http://127.0.0.1:4931/
++  ➜  Local:   https://my-app.localhost/
++  ➜  Network: https://devbox.example.ts.net:8443/  tailscale
    ➜  press h + enter to show help
-
-+  ➜  Portless: https://my-app.localhost
 ```
+
+The Network line appears when Portless shares the app with `--tailscale` or `--funnel`. `vite preview` and `--open` use the same URLs.
 
 For available options, see [`src/types.ts`](https://github.com/typed-sigterm/portless/blob/main/src/types.ts).
 
